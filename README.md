@@ -1,72 +1,38 @@
-# Weather-Web-Angular
+# Météo Web Angular
 
-Version Web (SPA) Angular de l'application console météo, écrite en Angular moderne : composants **standalone**, état géré avec des **signals**
-
-Les données proviennent de l'API publique [OpenWeatherMap](https://openweathermap.org/api)
-
-## Sommaire
-- [Prérequis](#prérequis)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Utilisation](#utilisation)
-- [Fonctionnement](#fonctionnement)
-- [Structure du projet](#structure-du-projet)
+Application Angular de consultation des prévisions [OpenWeatherMap](https://openweathermap.org/forecast5). Choisir Saint-Geours-de-Maremne, Mérignac ou Toulouse pour afficher les températures minimales et maximales par date.
 
 ## Prérequis
- 
-- Node.js et npm (npm 11.7.0 recommandé)
-- Angular CLI 21 (`npm install -g @angular/cli`)
-- Une clé API OpenWeatherMap (gratuite sur [openweathermap.org](https://openweathermap.org/api))
 
-## Installation
- 
+- Node.js compatible avec Angular 21 : 20.19+ sur la série 20, 22.12+ sur la série 22, ou 24+.
+- npm (11.7.0 déclaré dans le projet) et une clé OpenWeatherMap.
+
+## Installation et configuration
+
 ```bash
-npm install
+npm ci
 ```
- 
-## Configuration
- 
-Renseigner la clé API dans `src/environments/environment.ts` :
- 
-```ts
-export const environment = {
-  production: false,
-  weatherApiKey: 'clé_api_ici',
-};
-```
- 
+
+Renseigner `weatherApiKey` dans [src/environments/environment.ts](src/environments/environment.ts). La clé est intégrée à l’application cliente et visible côté navigateur. Ne pas commiter de clé personnelle ni utiliser cette configuration pour un déploiement public.
+
 ## Utilisation
- 
+
 ```bash
-ng serve
+npm start
 ```
- 
-Puis ouvrir `http://localhost:4200` dans le navigateur
- 
+
+Ouvrir <http://localhost:4200>. Le CLI Angular est fourni par les dépendances du projet : il n’est pas nécessaire de l’installer globalement.
+
 ## Fonctionnement
- 
-| Fichier | Rôle |
-|---|---|
-| `weather.service.ts` | Service : appel HTTP (`HttpClient`) et calcul du min/max quotidien |
-| `app.ts` | Composant standalone : état en signals, sélection de ville |
-| `app.html` | Template : liste déroulante (`ngModel`) et rendu avec `@for`/`@if` |
-| `app.config.ts` | Fournit `HttpClient` à l'application |
- 
 
-## Structure du projet
+- [app.ts](src/app/app.ts) gère la ville, le chargement et les erreurs avec des signals.
+- [weather.service.ts](src/app/weather.service.ts) interroge OpenWeatherMap en unités métriques, puis regroupe les mesures par date. Le min et le max sont calculés sur les valeurs `main.temp` reçues.
 
+## Build et tests
+
+```bash
+npm run build
+npm test -- --watch=false
 ```
-├── src/
-│   ├── app/
-│   │   ├── app.ts
-│   │   ├── app.html
-│   │   ├── app.css
-│   │   ├── app.config.ts
-│   │   └── weather.service.ts
-│   ├── environments/
-│   │   └── environment.ts
-│   └── main.ts
-└── README.md
-```
-## Licence
-Projet effectué lors d'un exercice sur les fondamentaux des APIs
+
+Le test du composant vérifie la création de l’application et le titre « Prévisions météo ». Le client HTTP de test ne nécessite ni clé OpenWeatherMap ni requête réseau. Le build et les deux tests ont été vérifiés avec Node.js 24 et npm 11.
